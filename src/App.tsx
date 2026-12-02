@@ -6,6 +6,7 @@ import { HeroSection } from '@/components/sections/HeroSection';
 import { TechnologiesSection } from '@/components/sections/TechnologiesSection';
 import { ProjectsSection } from '@/components/sections/ProjectsSection';
 import { AppsSection } from '@/components/sections/AppsSection';
+import { GitHubSection } from '@/components/sections/GitHubSection';
 import { ContactSection } from '@/components/sections/ContactSection';
 import { LoadingScreen } from '@/components/effects/LoadingScreen';
 import { ScrollProgress } from '@/components/effects/ScrollProgress';
@@ -48,6 +49,7 @@ export default function App() {
               <TechnologiesSection />
               <AppsSection />
               <ProjectsSection />
+              <GitHubSection />
               <ContactSection />
             </main>
             <Footer />

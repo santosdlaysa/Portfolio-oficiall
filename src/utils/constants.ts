@@ -1,5 +1,8 @@
 import type { PersonalInfo, Project, Technology, NavigationItem, AppItem } from '@/types';
 
+/** Usuário do GitHub usado na seção de repositórios. */
+export const GITHUB_USERNAME = 'santosdlaysa';
+
 export const PERSONAL_INFO: PersonalInfo = {
   name: 'Laysa Diniz',
   role: 'Desenvolvedora Fullstack',
@@ -30,7 +33,8 @@ export const NAVIGATION: NavigationItem[] = [
   { label: 'Contatos', href: '#contatos' },
   { label: 'Tecnologias', href: '#tecnologias' },
   { label: 'Projetos', href: '#projetos' },
-  { label: 'Aplicativos', href: '#aplicativos' }
+  { label: 'Aplicativos', href: '#aplicativos' },
+  { label: 'GitHub', href: '#github' }
 ];
 
 export const TECHNOLOGIES: Technology[] = [
