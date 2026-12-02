@@ -1,4 +1,5 @@
-import { ExternalLink } from 'lucide-react';
+import { useRef, useState, useEffect, useCallback } from 'react';
+import { ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { PROJECTS } from '@/utils/constants';
 import { AnimatedSection } from '@/components/ui/AnimatedSection';
@@ -6,6 +7,30 @@ import { MagneticButton } from '@/components/ui/MagneticButton';
 
 export function ProjectsSection() {
   const prefersReducedMotion = useReducedMotion();
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const updateArrows = useCallback(() => {
+    const el = carouselRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateArrows();
+    window.addEventListener('resize', updateArrows);
+    return () => window.removeEventListener('resize', updateArrows);
+  }, [updateArrows]);
+
+  const scrollByCard = (direction: 1 | -1) => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>('[data-carousel-card]');
+    const step = card ? card.offsetWidth + 32 : el.clientWidth * 0.8;
+    el.scrollBy({ left: direction * step, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  };
 
   const containerVariants = {
     hidden: {},
@@ -53,16 +78,40 @@ export function ProjectsSection() {
           </p>
         </AnimatedSection>
 
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-          variants={prefersReducedMotion ? {} : containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-50px' }}
-        >
+        <div className="relative">
+          {/* Navigation arrows */}
+          <button
+            type="button"
+            aria-label="Projetos anteriores"
+            onClick={() => scrollByCard(-1)}
+            disabled={!canScrollLeft}
+            className="absolute -left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full flex items-center justify-center border border-white/10 bg-surface-900/80 backdrop-blur-sm text-white transition-all duration-300 hover:border-neon-cyan/40 hover:shadow-neon-cyan disabled:opacity-30 disabled:pointer-events-none"
+          >
+            <ChevronLeft size={22} />
+          </button>
+          <button
+            type="button"
+            aria-label="Próximos projetos"
+            onClick={() => scrollByCard(1)}
+            disabled={!canScrollRight}
+            className="absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full flex items-center justify-center border border-white/10 bg-surface-900/80 backdrop-blur-sm text-white transition-all duration-300 hover:border-neon-cyan/40 hover:shadow-neon-cyan disabled:opacity-30 disabled:pointer-events-none"
+          >
+            <ChevronRight size={22} />
+          </button>
+
+          <motion.div
+            ref={carouselRef}
+            onScroll={updateArrows}
+            className="flex gap-8 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth pb-4"
+            variants={prefersReducedMotion ? {} : containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-50px' }}
+          >
           {PROJECTS.map((project, index) => (
             <motion.div
               key={project.id}
+              data-carousel-card
               variants={prefersReducedMotion ? {} : itemVariants}
               whileHover={prefersReducedMotion ? {} : {
                 y: -8,
@@ -70,7 +119,7 @@ export function ProjectsSection() {
                 rotateY: -2,
                 transition: { duration: 0.2 },
               }}
-              className="group relative rounded-2xl overflow-hidden border border-white/5 bg-white/5 backdrop-blur-sm"
+              className="group relative flex-shrink-0 w-[85%] sm:w-[340px] lg:w-[360px] snap-start rounded-2xl overflow-hidden border border-white/5 bg-white/5 backdrop-blur-sm"
               style={{ perspective: 800 }}
             >
               {/* Image */}
@@ -135,7 +184,8 @@ export function ProjectsSection() {
               </div>
             </motion.div>
           ))}
-        </motion.div>
+          </motion.div>
+        </div>
 
         {/* Call to action */}
         <AnimatedSection className="text-center mt-12">

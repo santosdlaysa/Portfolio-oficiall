@@ -14,7 +14,12 @@
       "Bash(npm install:*)",
       "Bash(find:*)",
       "Bash(ls -la /c/Users/ldsantos/Documents/Portfolio-oficial*)",
-      "Bash(ls -1d Portfolio*)"
+      "Bash(ls -1d Portfolio*)",
+      "Skill(artifact-design)",
+      "Artifact",
+      "Bash(taskkill //F //IM node.exe //FI \"WINDOWTITLE eq *\")",
+      "Bash(netstat -ano)",
+      "PowerShell(Stop-Process *)"
     ],
     "deny": [],
     "ask": []

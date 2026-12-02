@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440" fill="none">
+  <defs>
+    <linearGradient id="background" x2="800" y2="440" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101827"/>
+      <stop offset="1" stop-color="#090c14"/>
+    </linearGradient>
+    <linearGradient id="body" x1="166" y1="250" x2="640" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c4d3e6"/>
+      <stop offset=".5" stop-color="#6d849f"/>
+      <stop offset="1" stop-color="#34465d"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#background)" d="M0 0h800v440H0z"/>
+  <circle cx="675" cy="55" r="190" stroke="#d9ac65" stroke-opacity=".1" stroke-width="60"/>
+  <path d="M64 74h38l-19 30-19-30Z" stroke="#d9ac65" stroke-width="3"/>
+  <text x="120" y="99" fill="#f1f5f9" font-family="Arial, sans-serif" font-size="32" font-weight="700" letter-spacing="4">VÉRTICE MOTORS</text>
+  <text x="66" y="139" fill="#d9ac65" font-family="Arial, sans-serif" font-size="16" letter-spacing="3">VENDAS DE CARROS POR VENDEDOR</text>
+  <ellipse cx="406" cy="357" rx="271" ry="19" fill="#000" fill-opacity=".45"/>
+  <path d="m152 300 30-36 95-19 70-60h134l94 66 66 15 23 34-8 34H149l3-34Z" fill="url(#body)"/>
+  <path d="m299 245 56-49h55v49H299Zm124 0v-49h52l71 49H423Z" fill="#101d2e"/>
+  <path d="M182 264h88m297-4 62 15M284 258h264" stroke="#dfebf8" stroke-opacity=".6" stroke-width="3"/>
+  <path d="M153 303h52l-13-17h-25m448 2h31l10 15h-42" fill="#f9e4bd"/>
+  <path d="M416 257v65m-133 0h241" stroke="#24374e" stroke-width="3"/>
+  <path d="M440 269h23" stroke="#d4deea" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="248" cy="329" r="40" fill="#090c14"/>
+  <circle cx="248" cy="329" r="23" fill="#8a9eb6"/>
+  <circle cx="248" cy="329" r="10" fill="#26374b"/>
+  <circle cx="564" cy="329" r="40" fill="#090c14"/>
+  <circle cx="564" cy="329" r="23" fill="#8a9eb6"/>
+  <circle cx="564" cy="329" r="10" fill="#26374b"/>
+  <path d="M65 393h670" stroke="#d9ac65" stroke-opacity=".4"/>
+</svg>
