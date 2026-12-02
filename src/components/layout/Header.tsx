@@ -7,7 +7,7 @@ import { NAVIGATION, PERSONAL_INFO } from '@/utils/constants';
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { scrollY } = useScroll();
-  const headerBg = useTransform(scrollY, [0, 100], ['rgba(10, 10, 20, 0)', 'rgba(10, 10, 20, 0.8)']);
+  const headerBg = useTransform(scrollY, [0, 100], ['rgba(250, 249, 252, 0)', 'rgba(250, 249, 252, 0.85)']);
   const headerBlur = useTransform(scrollY, [0, 100], ['blur(0px)', 'blur(24px)']);
   const borderOpacity = useTransform(scrollY, [0, 100], [0, 0.15]);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -26,7 +26,7 @@ export function Header() {
       style={{
         backgroundColor: headerBg,
         backdropFilter: headerBlur,
-        borderBottom: borderOpacity.get() > 0 ? `1px solid rgba(255, 255, 255, ${borderOpacity.get()})` : 'none',
+        borderBottom: borderOpacity.get() > 0 ? `1px solid rgba(30, 21, 55, ${borderOpacity.get()})` : 'none',
       }}
     >
       <nav className="flex items-center justify-between px-6 py-3 max-w-7xl mx-auto">
@@ -47,10 +47,10 @@ export function Header() {
             </div>
           </div>
           <div className="flex flex-col">
-            <span className="text-sm font-bold text-white transition-colors duration-300">
+            <span className="text-sm font-bold text-ink transition-colors duration-300">
               {PERSONAL_INFO.name.split(' ')[0]}
             </span>
-            <span className="text-xs text-neon-cyan/70 transition-colors duration-300 flex items-center gap-1">
+            <span className="text-xs text-purple-700 transition-colors duration-300 flex items-center gap-1">
               <Code2 size={10} />
               Developer
             </span>
@@ -59,13 +59,13 @@ export function Header() {
 
         {/* Desktop Menu */}
         <div className={`hidden md:flex items-center gap-1 px-2 py-1.5 rounded-full transition-all duration-300 ${
-          isScrolled ? 'bg-white/5' : 'bg-white/5 backdrop-blur-sm'
+          isScrolled ? 'bg-ink/5' : 'bg-ink/5 backdrop-blur-sm'
         }`}>
           {NAVIGATION.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="relative px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 text-white/70 hover:text-neon-cyan group"
+              className="relative px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 text-ink/70 hover:text-neon-cyan group"
             >
               {item.label}
               {/* Neon underline on hover */}
@@ -90,7 +90,7 @@ export function Header() {
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden p-2.5 rounded-xl transition-all duration-300 text-white bg-white/10 hover:bg-white/20"
+          className="md:hidden p-2.5 rounded-xl transition-all duration-300 text-ink bg-ink/10 hover:bg-ink/20"
           onClick={toggleMenu}
           aria-label="Toggle menu"
         >
@@ -118,11 +118,11 @@ export function Header() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed top-0 right-0 h-full w-80 bg-gradient-to-b from-surface-900 to-surface-800 shadow-2xl md:hidden z-50 border-l border-white/10"
+              className="fixed top-0 right-0 h-full w-80 bg-gradient-to-b from-surface-900 to-surface-800 shadow-2xl md:hidden z-50 border-l border-ink/10"
             >
               <div className="p-6">
                 {/* Mobile header */}
-                <div className="flex items-center justify-between mb-8 pb-6 border-b border-white/10">
+                <div className="flex items-center justify-between mb-8 pb-6 border-b border-ink/10">
                   <div className="flex items-center gap-3">
                     <div className="relative">
                       <div className="absolute inset-0 rounded-full blur-md opacity-60"
@@ -139,10 +139,10 @@ export function Header() {
                       </div>
                     </div>
                     <div>
-                      <span className="block text-base font-bold text-white">
+                      <span className="block text-base font-bold text-ink">
                         {PERSONAL_INFO.name.split(' ')[0]}
                       </span>
-                      <span className="text-xs text-neon-cyan/70 flex items-center gap-1">
+                      <span className="text-xs text-purple-700 flex items-center gap-1">
                         <Code2 size={10} />
                         {PERSONAL_INFO.role}
                       </span>
@@ -150,7 +150,7 @@ export function Header() {
                   </div>
                   <button
                     onClick={closeMenu}
-                    className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"
+                    className="p-2 rounded-xl bg-ink/10 hover:bg-ink/20 text-ink transition-colors"
                   >
                     <X size={18} />
                   </button>
@@ -167,7 +167,7 @@ export function Header() {
                     >
                       <a
                         href={item.href}
-                        className="flex items-center justify-between w-full px-4 py-3.5 text-white/70 hover:text-neon-cyan hover:bg-white/5 rounded-xl transition-all duration-300 font-medium group"
+                        className="flex items-center justify-between w-full px-4 py-3.5 text-ink/70 hover:text-neon-cyan hover:bg-ink/5 rounded-xl transition-all duration-300 font-medium group"
                         onClick={closeMenu}
                       >
                         {item.label}
@@ -178,17 +178,17 @@ export function Header() {
                 </ul>
 
                 {/* Mobile CTA */}
-                <div className="mt-8 pt-6 border-t border-white/10">
+                <div className="mt-8 pt-6 border-t border-ink/10">
                   <a
                     href="#contatos"
-                    className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl font-semibold text-surface-900 transition-all duration-300"
+                    className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl font-semibold text-white transition-all duration-300"
                     style={{ background: 'linear-gradient(135deg, #a855f7, #b44aff)' }}
                     onClick={closeMenu}
                   >
                     Entre em Contato
                   </a>
 
-                  <p className="text-center text-xs text-white/30 mt-4">
+                  <p className="text-center text-xs text-ink/30 mt-4">
                     Veja meus projetos e redes sociais
                   </p>
                 </div>

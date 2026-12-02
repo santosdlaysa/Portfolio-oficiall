@@ -49,7 +49,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
             className="relative mb-8"
           >
             <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-neon-cyan via-neon-purple to-neon-pink flex items-center justify-center shadow-neon-cyan">
-              <span className="text-2xl font-bold text-surface-900 font-space">LD</span>
+              <span className="text-2xl font-bold text-white font-space">LD</span>
             </div>
           </motion.div>
 
@@ -62,7 +62,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
                   initial={{ opacity: 0, y: 20, filter: 'blur(10px)' }}
                   animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   transition={{ delay: i * 0.05, duration: 0.3 }}
-                  className="text-3xl sm:text-4xl font-bold text-white font-space"
+                  className="text-3xl sm:text-4xl font-bold text-ink font-space"
                 >
                   {letter === ' ' ? '\u00A0' : letter}
                 </motion.span>
@@ -80,7 +80,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
               <span className="text-neon-cyan font-mono text-sm">{'>'}</span>
               <div className="overflow-hidden">
                 <motion.span
-                  className="text-white/60 font-mono text-sm inline-block"
+                  className="text-ink/60 font-mono text-sm inline-block"
                   initial={{ width: 0 }}
                   animate={{ width: 'auto' }}
                   transition={{ duration: 0.8, ease: 'easeOut' }}
@@ -100,7 +100,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
 
           {/* Loading bar */}
           <motion.div
-            className="absolute bottom-12 left-1/2 -translate-x-1/2 w-48 h-[2px] bg-white/10 rounded-full overflow-hidden"
+            className="absolute bottom-12 left-1/2 -translate-x-1/2 w-48 h-[2px] bg-ink/10 rounded-full overflow-hidden"
           >
             <motion.div
               className="h-full rounded-full"

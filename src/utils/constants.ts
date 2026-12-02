@@ -95,6 +95,7 @@ export const PROJECTS: Project[] = [
   {
     id: '13',
     title: 'SalesFlow',
+    category: 'backend',
     image: '/salesflow.png',
     url: 'https://github.com/santosdlaysa/salesflow',
     technologies: ['C#', 'ASP.NET Core', 'PostgreSQL', 'React', 'TypeScript'],
@@ -103,6 +104,7 @@ export const PROJECTS: Project[] = [
   {
     id: '12',
     title: 'Vértice Motors',
+    category: 'frontend',
     image: '/vertice-motors.svg',
     url: 'https://vertice-motors.laysadiniz.chatgpt.site/',
     description: 'Site de vendas de carros por vendedor, com apresentação de veículos para facilitar a escolha do próximo carro.'
@@ -110,6 +112,7 @@ export const PROJECTS: Project[] = [
   {
     id: '1',
     title: 'Daex.online',
+    category: 'frontend',
     image: '/daex.png',
     url: 'https://daex.online',
     technologies: ['React', 'TypeScript', 'Tailwind CSS'],
@@ -118,6 +121,7 @@ export const PROJECTS: Project[] = [
   {
     id: '2',
     title: 'Lumera Fest',
+    category: 'frontend',
     image: '/img_6.png',
     url: 'https://lumerafest.online/events/',
     technologies: ['React', 'TypeScript', 'Tailwind CSS'],
@@ -126,6 +130,7 @@ export const PROJECTS: Project[] = [
   {
     id: '3',
     title: 'Agronet',
+    category: 'frontend',
     image: '/agronet.png',
     url: 'https://agronet.vercel.app/login',
     technologies: ['React', 'TypeScript', 'Tailwind CSS'],
@@ -134,6 +139,7 @@ export const PROJECTS: Project[] = [
   {
     id: '4',
     title: 'AgendaMais',
+    category: 'frontend',
     image: '/orgenyxapp.png',
     url: 'https://agendamais-x19j.vercel.app/',
     technologies: ['React', 'TypeScript', 'Tailwind CSS'],
@@ -142,6 +148,7 @@ export const PROJECTS: Project[] = [
   {
     id: '5',
     title: 'AgendaMais',
+    category: 'frontend',
     image: '/web.png',
     url: 'https://web-agendamais-6fmq.vercel.app/',
     technologies: ['React', 'TypeScript', 'Tailwind CSS'],
@@ -150,6 +157,7 @@ export const PROJECTS: Project[] = [
   {
     id: '6',
     title: 'Suite Landing Page',
+    category: 'frontend',
     image: '/preview.jpg',
     url: 'https://santosdlaysa.github.io/suite-landing-page-a/',
     technologies: ['HTML', 'CSS', 'JavaScript'],
@@ -158,6 +166,7 @@ export const PROJECTS: Project[] = [
   {
     id: '7',
     title: 'Newsletter Email',
+    category: 'frontend',
     image: '/desktop-design.jpg',
     url: 'https://santosdlaysa.github.io/Newsletter-one/',
     technologies: ['HTML', 'CSS', 'JavaScript'],
@@ -166,6 +175,7 @@ export const PROJECTS: Project[] = [
   {
     id: '8',
     title: 'Site de Recrutamento',
+    category: 'frontend',
     image: '/visualpage.png',
     url: 'https://santosdlaysa.github.io/website/',
     technologies: ['HTML', 'CSS', 'JavaScript'],
@@ -174,6 +184,7 @@ export const PROJECTS: Project[] = [
   {
     id: '9',
     title: 'Site de Estética',
+    category: 'frontend',
     image: '/Imagem-login.png',
     url: 'https://santosdlaysa.github.io/tela-de-login/',
     technologies: ['HTML', 'CSS', 'JavaScript'],
@@ -182,6 +193,7 @@ export const PROJECTS: Project[] = [
   {
     id: '10',
     title: 'Relógio Digital',
+    category: 'frontend',
     image: '/relogio.png',
     url: 'https://santosdlaysa.github.io/RelogioDigital/',
     technologies: ['HTML', 'CSS', 'JavaScript'],
@@ -190,6 +202,7 @@ export const PROJECTS: Project[] = [
   {
     id: '11',
     title: 'Todo List',
+    category: 'frontend',
     image: '/todolist.png',
     url: 'https://santosdlaysa.github.io/Todo-list/',
     technologies: ['HTML', 'CSS', 'JavaScript'],

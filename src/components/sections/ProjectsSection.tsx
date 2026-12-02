@@ -1,15 +1,34 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
-import { ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ExternalLink, ChevronLeft, ChevronRight, Monitor, Server } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { PROJECTS } from '@/utils/constants';
 import { AnimatedSection } from '@/components/ui/AnimatedSection';
 import { MagneticButton } from '@/components/ui/MagneticButton';
+import type { ProjectCategory } from '@/types';
+
+type Filter = 'all' | ProjectCategory;
+
+const FILTERS: { value: Filter; label: string }[] = [
+  { value: 'all', label: 'Todos' },
+  { value: 'frontend', label: 'Frontend' },
+  { value: 'backend', label: 'Backend' },
+];
+
+const CATEGORY_LABEL: Record<ProjectCategory, string> = {
+  frontend: 'Frontend',
+  backend: 'Backend',
+};
 
 export function ProjectsSection() {
   const prefersReducedMotion = useReducedMotion();
   const carouselRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+  const [filter, setFilter] = useState<Filter>('all');
+
+  const visibleProjects = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+  const countFor = (value: Filter) =>
+    value === 'all' ? PROJECTS.length : PROJECTS.filter((p) => p.category === value).length;
 
   const updateArrows = useCallback(() => {
     const el = carouselRef.current;
@@ -23,6 +42,12 @@ export function ProjectsSection() {
     window.addEventListener('resize', updateArrows);
     return () => window.removeEventListener('resize', updateArrows);
   }, [updateArrows]);
+
+  // Ao trocar de aba, volta o carrossel para o início
+  useEffect(() => {
+    carouselRef.current?.scrollTo({ left: 0 });
+    updateArrows();
+  }, [filter, updateArrows]);
 
   const scrollByCard = (direction: 1 | -1) => {
     const el = carouselRef.current;
@@ -67,16 +92,43 @@ export function ProjectsSection() {
             Portfolio
           </div>
 
-          <h2 className="heading-lg text-white mb-6 font-space">
+          <h2 className="heading-lg text-ink mb-6 font-space">
             Meus projetos pessoais{' '}
             <span className="text-gradient">🚀</span>
           </h2>
 
-          <p className="body-lg text-white/50 max-w-3xl mx-auto">
+          <p className="body-lg text-ink/50 max-w-3xl mx-auto">
             No decorrer dos meus estudos desenvolvi alguns projetos para aplicar conhecimentos práticos,
             desde interfaces simples até aplicações mais complexas.
           </p>
         </AnimatedSection>
+
+        {/* Filtro por área */}
+        <div role="tablist" aria-label="Filtrar projetos por área" className="flex justify-center gap-2 mb-10 flex-wrap">
+          {FILTERS.map(({ value, label }) => {
+            const active = filter === value;
+            return (
+              <button
+                key={value}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setFilter(value)}
+                className={`inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold border transition-all duration-300 ${
+                  active
+                    ? 'text-white border-transparent shadow-neon-cyan'
+                    : 'text-ink/70 border-ink/10 bg-ink/5 hover:border-neon-cyan/30 hover:text-ink'
+                }`}
+                style={active ? { background: 'linear-gradient(135deg, #a855f7, #b44aff)' } : undefined}
+              >
+                {label}
+                <span className={`text-xs px-2 py-0.5 rounded-full ${active ? 'bg-surface-900/20' : 'bg-ink/10'}`}>
+                  {countFor(value)}
+                </span>
+              </button>
+            );
+          })}
+        </div>
 
         <div className="relative">
           {/* Navigation arrows */}
@@ -85,7 +137,7 @@ export function ProjectsSection() {
             aria-label="Projetos anteriores"
             onClick={() => scrollByCard(-1)}
             disabled={!canScrollLeft}
-            className="absolute -left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full flex items-center justify-center border border-white/10 bg-surface-900/80 backdrop-blur-sm text-white transition-all duration-300 hover:border-neon-cyan/40 hover:shadow-neon-cyan disabled:opacity-30 disabled:pointer-events-none"
+            className="absolute -left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full flex items-center justify-center border border-ink/10 bg-surface-900/80 backdrop-blur-sm text-ink transition-all duration-300 hover:border-neon-cyan/40 hover:shadow-neon-cyan disabled:opacity-30 disabled:pointer-events-none"
           >
             <ChevronLeft size={22} />
           </button>
@@ -94,7 +146,7 @@ export function ProjectsSection() {
             aria-label="Próximos projetos"
             onClick={() => scrollByCard(1)}
             disabled={!canScrollRight}
-            className="absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full flex items-center justify-center border border-white/10 bg-surface-900/80 backdrop-blur-sm text-white transition-all duration-300 hover:border-neon-cyan/40 hover:shadow-neon-cyan disabled:opacity-30 disabled:pointer-events-none"
+            className="absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full flex items-center justify-center border border-ink/10 bg-surface-900/80 backdrop-blur-sm text-ink transition-all duration-300 hover:border-neon-cyan/40 hover:shadow-neon-cyan disabled:opacity-30 disabled:pointer-events-none"
           >
             <ChevronRight size={22} />
           </button>
@@ -108,7 +160,7 @@ export function ProjectsSection() {
             whileInView="visible"
             viewport={{ once: true, margin: '-50px' }}
           >
-          {PROJECTS.map((project, index) => (
+          {visibleProjects.map((project, index) => (
             <motion.div
               key={project.id}
               data-carousel-card
@@ -119,7 +171,7 @@ export function ProjectsSection() {
                 rotateY: -2,
                 transition: { duration: 0.2 },
               }}
-              className="group relative flex-shrink-0 w-[85%] sm:w-[340px] lg:w-[360px] snap-start rounded-2xl overflow-hidden border border-white/5 bg-white/5 backdrop-blur-sm"
+              className="group relative flex-shrink-0 w-[85%] sm:w-[340px] lg:w-[360px] snap-start rounded-2xl overflow-hidden border border-ink/5 bg-ink/5 backdrop-blur-sm"
               style={{ perspective: 800 }}
             >
               {/* Image */}
@@ -134,9 +186,14 @@ export function ProjectsSection() {
                     target.src = `https://via.placeholder.com/400x200/0a0a14/00f0ff?text=${encodeURIComponent(project.title)}`;
                   }}
                 />
+                {/* Área do projeto */}
+                <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold text-ink bg-surface-900/80 backdrop-blur-sm border border-ink/10">
+                  {project.category === 'backend' ? <Server size={12} /> : <Monitor size={12} />}
+                  {CATEGORY_LABEL[project.category]}
+                </div>
                 {/* Overlay on hover */}
                 <div className="absolute inset-0 bg-surface-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-surface-900 text-sm font-bold"
+                <div className="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold"
                   style={{ background: 'linear-gradient(135deg, #a855f7, #b44aff)' }}
                 >
                   {index + 1}
@@ -150,11 +207,11 @@ export function ProjectsSection() {
 
               {/* Content */}
               <div className="p-6">
-                <h3 className="text-xl font-bold text-white mb-2 font-space">
+                <h3 className="text-xl font-bold text-ink mb-2 font-space">
                   {project.title}
                 </h3>
 
-                <p className="text-white/50 text-sm mb-4">
+                <p className="text-ink/50 text-sm mb-4">
                   {project.description}
                 </p>
 
@@ -163,7 +220,7 @@ export function ProjectsSection() {
                   {project.technologies?.map((tech) => (
                     <span
                       key={tech}
-                      className="px-2 py-1 bg-white/5 border border-white/10 text-neon-cyan/80 text-xs rounded-full"
+                      className="px-2 py-1 bg-ink/5 border border-ink/10 text-purple-700 text-xs rounded-full"
                     >
                       {tech}
                     </span>
@@ -175,7 +232,7 @@ export function ProjectsSection() {
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300 text-surface-900 hover:shadow-neon-cyan"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300 text-white hover:shadow-neon-cyan"
                   style={{ background: 'linear-gradient(135deg, #a855f7, #b44aff)' }}
                 >
                   <ExternalLink size={16} />
@@ -194,7 +251,7 @@ export function ProjectsSection() {
             href="https://github.com/santosdlaysa"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-white/5 border border-white/10 text-white px-6 py-3 rounded-xl hover:border-neon-cyan/30 hover:shadow-neon-cyan transition-all duration-300 font-semibold"
+            className="inline-flex items-center gap-2 bg-ink/5 border border-ink/10 text-ink px-6 py-3 rounded-xl hover:border-neon-cyan/30 hover:shadow-neon-cyan transition-all duration-300 font-semibold"
           >
             Ver mais no GitHub
           </MagneticButton>

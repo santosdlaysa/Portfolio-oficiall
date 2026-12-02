@@ -41,9 +41,9 @@ export function Button({
   const baseClasses = 'relative inline-flex items-center justify-center font-semibold rounded-2xl transition-all duration-300 cursor-pointer group overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-surface-900';
 
   const variantClasses = {
-    primary: 'text-surface-900 shadow-medium focus:ring-neon-cyan',
-    secondary: 'bg-white/5 text-white border border-white/20 hover:border-neon-cyan/50 hover:shadow-neon-cyan focus:ring-neon-cyan',
-    ghost: 'text-white/70 hover:bg-white/5 hover:text-white focus:ring-white/20',
+    primary: 'text-white shadow-medium focus:ring-neon-cyan',
+    secondary: 'bg-ink/5 text-ink border border-ink/20 hover:border-neon-cyan/50 hover:shadow-neon-cyan focus:ring-neon-cyan',
+    ghost: 'text-ink/70 hover:bg-ink/5 hover:text-ink focus:ring-ink/20',
     outline: 'border border-neon-cyan/30 text-neon-cyan hover:bg-neon-cyan/10 focus:ring-neon-cyan'
   };
 
@@ -77,7 +77,7 @@ export function Button({
       {ripples.map((ripple) => (
         <span
           key={ripple.id}
-          className="absolute rounded-full bg-white/30 animate-scale-in pointer-events-none"
+          className="absolute rounded-full bg-ink/30 animate-scale-in pointer-events-none"
           style={{
             left: ripple.x - 10,
             top: ripple.y - 10,

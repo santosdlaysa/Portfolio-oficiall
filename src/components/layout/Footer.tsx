@@ -12,7 +12,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative bg-surface-900 overflow-hidden border-t border-white/5">
+    <footer className="relative bg-surface-900 overflow-hidden border-t border-ink/5">
       {/* Animated gradient border at top */}
       <div
         className="absolute top-0 left-0 right-0 h-[1px]"
@@ -54,15 +54,15 @@ export function Footer() {
                 <div className="absolute -bottom-1 -right-1 rounded-full p-1.5"
                   style={{ background: 'linear-gradient(135deg, #a855f7, #b44aff)' }}
                 >
-                  <Code2 size={12} className="text-surface-900" />
+                  <Code2 size={12} className="text-white" />
                 </div>
               </motion.div>
 
               <div>
-                <h3 className="text-2xl font-bold text-white mb-1 font-space">
+                <h3 className="text-2xl font-bold text-ink mb-1 font-space">
                   {PERSONAL_INFO.name}
                 </h3>
-                <p className="text-neon-cyan/60 text-sm flex items-center justify-center gap-2">
+                <p className="text-purple-700 text-sm flex items-center justify-center gap-2">
                   <Sparkles size={14} />
                   {PERSONAL_INFO.role}
                 </p>
@@ -72,7 +72,7 @@ export function Footer() {
             {/* Quote */}
             <div className="relative max-w-md mx-auto mb-8">
               <div className="absolute -left-4 -top-2 text-4xl text-neon-purple/20">"</div>
-              <p className="text-white/60 text-lg italic px-6">
+              <p className="text-ink/60 text-lg italic px-6">
                 Transformando ideias em código, um projeto por vez
               </p>
               <div className="absolute -right-4 -bottom-2 text-4xl text-neon-purple/20">"</div>
@@ -81,17 +81,17 @@ export function Footer() {
             {/* Divider */}
             <div className="flex items-center justify-center gap-4 mb-8">
               <div className="h-px w-32" style={{ background: 'linear-gradient(to right, transparent, rgba(168, 85, 247, 0.3), transparent)' }} />
-              <div className="p-2 rounded-full bg-white/5 backdrop-blur-sm border border-white/10">
+              <div className="p-2 rounded-full bg-ink/5 backdrop-blur-sm border border-ink/10">
                 <Coffee size={18} className="text-yellow-400" />
               </div>
               <div className="h-px w-32" style={{ background: 'linear-gradient(to right, transparent, rgba(180, 74, 255, 0.3), transparent)' }} />
             </div>
 
             {/* Made with love */}
-            <div className="inline-flex items-center gap-2 bg-white/5 backdrop-blur-sm rounded-full px-6 py-3 mb-6 border border-white/5">
-              <span className="text-white/50">Desenvolvido com</span>
+            <div className="inline-flex items-center gap-2 bg-ink/5 backdrop-blur-sm rounded-full px-6 py-3 mb-6 border border-ink/5">
+              <span className="text-ink/50">Desenvolvido com</span>
               <Heart size={16} className="text-neon-pink animate-pulse" fill="currentColor" />
-              <span className="text-white/50">por</span>
+              <span className="text-ink/50">por</span>
               <span className="font-semibold text-gradient">
                 {PERSONAL_INFO.name.split(' ')[0]}
               </span>
@@ -102,7 +102,7 @@ export function Footer() {
               {['React', 'TypeScript', 'Tailwind CSS'].map((tech) => (
                 <span
                   key={tech}
-                  className="px-3 py-1 bg-white/5 rounded-full text-xs text-white/40 border border-white/5"
+                  className="px-3 py-1 bg-ink/5 rounded-full text-xs text-ink/40 border border-ink/5"
                 >
                   {tech}
                 </span>
@@ -110,7 +110,7 @@ export function Footer() {
             </div>
 
             {/* Copyright */}
-            <p className="text-white/30 text-sm">
+            <p className="text-ink/30 text-sm">
               © {currentYear} {PERSONAL_INFO.name}. Todos os direitos reservados.
             </p>
           </div>
@@ -120,7 +120,7 @@ export function Footer() {
       {/* Back to top button */}
       <MagneticButton
         onClick={scrollToTop}
-        className="absolute bottom-6 right-6 p-3 rounded-full text-surface-900 shadow-neon-cyan"
+        className="absolute bottom-6 right-6 p-3 rounded-full text-white shadow-neon-cyan"
         aria-label="Voltar ao topo"
       >
         <div

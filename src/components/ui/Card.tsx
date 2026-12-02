@@ -37,10 +37,10 @@ export function Card({
   const baseClasses = 'relative overflow-hidden transition-all duration-300';
 
   const styleClasses = glass
-    ? 'bg-white/5 backdrop-blur-xl border border-white/10'
+    ? 'bg-ink/5 backdrop-blur-xl border border-ink/10'
     : gradient
     ? 'p-[1px]'
-    : 'bg-white/5 border border-white/5';
+    : 'bg-ink/5 border border-ink/5';
 
   const roundingClasses = 'rounded-2xl';
 

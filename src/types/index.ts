@@ -1,6 +1,9 @@
+export type ProjectCategory = 'frontend' | 'backend';
+
 export interface Project {
   id: string;
   title: string;
+  category: ProjectCategory;
   description?: string;
   image: string;
   url: string;

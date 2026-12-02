@@ -43,12 +43,12 @@ export function ContactSection() {
             Vamos conversar
           </div>
 
-          <h2 className="heading-lg text-white mb-6 font-space">
+          <h2 className="heading-lg text-ink mb-6 font-space">
             Entre em{' '}
             <span className="text-gradient">contato</span>
           </h2>
 
-          <p className="text-lg text-white/50 max-w-2xl mx-auto mb-12">
+          <p className="text-lg text-ink/50 max-w-2xl mx-auto mb-12">
             Estou sempre aberta a novas oportunidades e projetos interessantes.
             Vamos criar algo incrível juntos!
           </p>
@@ -74,12 +74,12 @@ export function ContactSection() {
                   rotateY: -3,
                   transition: { duration: 0.2 },
                 }}
-                className={`group p-8 text-center rounded-2xl border bg-white/5 backdrop-blur-sm transition-all duration-300 ${colors.border} ${colors.glow}`}
+                className={`group p-8 text-center rounded-2xl border bg-ink/5 backdrop-blur-sm transition-all duration-300 ${colors.border} ${colors.glow}`}
                 style={{ perspective: 800 }}
               >
                 <div className="flex flex-col items-center">
                   {/* Icon */}
-                  <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg border border-white/10"
+                  <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg border border-ink/10"
                     style={{ background: 'linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(180, 74, 255, 0.1))' }}
                   >
                     <img
@@ -93,11 +93,11 @@ export function ContactSection() {
                     />
                   </div>
 
-                  <h3 className={`text-xl font-bold text-white mb-2 font-space`}>
+                  <h3 className={`text-xl font-bold text-ink mb-2 font-space`}>
                     {social.name}
                   </h3>
 
-                  <p className="text-white/40 text-sm mb-6">
+                  <p className="text-ink/40 text-sm mb-6">
                     {social.name === 'LinkedIn' && 'Conecte-se comigo profissionalmente'}
                     {social.name === 'GitHub' && 'Veja meus projetos e código'}
                     {social.name === 'Instagram' && 'Acompanhe minha jornada'}
@@ -107,7 +107,7 @@ export function ContactSection() {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl transition-all duration-300 font-semibold text-sm bg-white/5 border border-white/10 text-white hover:bg-white/10 hover:${colors.border}`}
+                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl transition-all duration-300 font-semibold text-sm bg-ink/5 border border-ink/10 text-ink hover:bg-ink/10 hover:${colors.border}`}
                   >
                     <ExternalLink size={16} />
                     Visitar
@@ -124,12 +124,12 @@ export function ContactSection() {
             <div className="p-8">
               <div className="flex items-center justify-center gap-4 mb-6">
                 <Coffee size={32} className="text-yellow-400" />
-                <h3 className="text-2xl font-bold text-white font-space">
+                <h3 className="text-2xl font-bold text-ink font-space">
                   Vamos tomar um café?
                 </h3>
               </div>
 
-              <p className="text-white/50 mb-8 max-w-md mx-auto">
+              <p className="text-ink/50 mb-8 max-w-md mx-auto">
                 Sempre disponível para discutir projetos, oportunidades ou apenas bater um papo sobre tecnologia!
               </p>
 
@@ -137,7 +137,7 @@ export function ContactSection() {
                 <MagneticButton
                   as="a"
                   href="mailto:santosdlaysa@gmail.com"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-300 text-white hover:shadow-neon-cyan"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-300 text-ink hover:shadow-neon-cyan"
                   style={{ background: 'linear-gradient(135deg, #a855f7, #b44aff)' }}
                 >
                   <Mail size={20} />
@@ -149,7 +149,7 @@ export function ContactSection() {
                   href="https://wa.me/5595991371313"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-white/5 border border-white/20 text-white px-6 py-3 rounded-xl hover:border-neon-cyan/30 hover:shadow-neon-cyan transition-all duration-300 font-semibold"
+                  className="inline-flex items-center gap-2 bg-ink/5 border border-ink/20 text-ink px-6 py-3 rounded-xl hover:border-neon-cyan/30 hover:shadow-neon-cyan transition-all duration-300 font-semibold"
                 >
                   <MessageCircle size={20} />
                   WhatsApp

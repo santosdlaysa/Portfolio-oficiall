@@ -57,13 +57,15 @@ export default {
           pink: '#ff00e5',
           purple: '#b44aff',
         },
-        // Dark surface colors
+        // Tema claro: superfícies (fundos) claras...
         surface: {
-          900: '#0a0a14',
-          800: '#12121e',
-          700: '#1a1a2e',
-          600: '#22223a',
+          900: '#faf9fc',
+          800: '#f3f1f8',
+          700: '#e9e5f2',
+          600: '#dcd6ea',
         },
+        // ...e "ink" para textos, bordas e vidros (antes era branco sobre fundo escuro)
+        ink: '#1e1537',
       },
       fontFamily: {
         'mono': ['Roboto Mono', 'monospace'],
@@ -75,8 +77,8 @@ export default {
         'gradient-primary': 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
         'gradient-secondary': 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
         'gradient-accent': 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
-        'gradient-dark': 'linear-gradient(135deg, #0a0a14 0%, #12121e 50%, #1a1a2e 100%)',
-        'gradient-hero': 'linear-gradient(135deg, #0a0a14 0%, #12121e 50%, #0a0a14 100%)',
+        'gradient-dark': 'linear-gradient(135deg, #faf9fc 0%, #f3f1f8 50%, #e9e5f2 100%)',
+        'gradient-hero': 'linear-gradient(135deg, #faf9fc 0%, #f3f1f8 50%, #faf9fc 100%)',
         'gradient-neon': 'linear-gradient(135deg, #a855f7 0%, #b44aff 50%, #ff00e5 100%)',
         'mesh': 'radial-gradient(at 40% 20%, hsla(228,100%,74%,1) 0px, transparent 50%), radial-gradient(at 80% 0%, hsla(189,100%,56%,1) 0px, transparent 50%), radial-gradient(at 0% 50%, hsla(355,100%,93%,1) 0px, transparent 50%), radial-gradient(at 80% 50%, hsla(340,100%,76%,1) 0px, transparent 50%), radial-gradient(at 0% 100%, hsla(22,100%,77%,1) 0px, transparent 50%), radial-gradient(at 80% 100%, hsla(242,100%,70%,1) 0px, transparent 50%), radial-gradient(at 0% 0%, hsla(343,100%,76%,1) 0px, transparent 50%)',
       },

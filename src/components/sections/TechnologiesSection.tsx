@@ -74,12 +74,12 @@ export function TechnologiesSection() {
             Stack Tecnológica
           </div>
 
-          <h2 className="heading-lg text-white mb-6 font-space">
+          <h2 className="heading-lg text-ink mb-6 font-space">
             Tecnologias que{' '}
             <span className="text-gradient">domino</span>
           </h2>
 
-          <p className="text-lg text-white/50 max-w-2xl mx-auto mb-8">
+          <p className="text-lg text-ink/50 max-w-2xl mx-auto mb-8">
             Ferramentas e tecnologias que uso para criar experiências digitais incríveis
           </p>
         </AnimatedSection>
@@ -104,7 +104,7 @@ export function TechnologiesSection() {
                   rotateY: 5,
                   transition: { duration: 0.2 },
                 }}
-                className={`group relative p-4 text-center rounded-2xl border bg-white/5 backdrop-blur-sm transition-all duration-300 ${colors.border} ${colors.glow} ${colors.bg}`}
+                className={`group relative p-4 text-center rounded-2xl border bg-ink/5 backdrop-blur-sm transition-all duration-300 ${colors.border} ${colors.glow} ${colors.bg}`}
                 style={{ perspective: 600 }}
               >
                 <div className="relative">
@@ -116,7 +116,7 @@ export function TechnologiesSection() {
                     />
                   </div>
 
-                  <h3 className="font-semibold text-white/80 group-hover:text-white transition-colors duration-300 text-xs">
+                  <h3 className="font-semibold text-ink/80 group-hover:text-ink transition-colors duration-300 text-xs">
                     {tech.name}
                   </h3>
                 </div>

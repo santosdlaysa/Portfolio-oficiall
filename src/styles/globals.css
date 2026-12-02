@@ -17,8 +17,8 @@
     font-family: 'Inter', sans-serif;
     font-weight: 400;
     line-height: 1.7;
-    color: #e2e8f0;
-    background-color: #0a0a14;
+    color: #4a4560;
+    background-color: #faf9fc;
     overflow-x: hidden;
   }
 
@@ -26,7 +26,7 @@
     font-family: 'Space Grotesk', 'Poppins', sans-serif;
     font-weight: 600;
     line-height: 1.3;
-    color: #ffffff;
+    color: #1e1537;
   }
 
   /* Smooth scrolling for anchor links */
@@ -34,13 +34,13 @@
     scroll-margin-top: 80px;
   }
 
-  /* Custom scrollbar - dark theme */
+  /* Custom scrollbar - tema claro */
   ::-webkit-scrollbar {
     width: 6px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #0a0a14;
+    background: #f3f1f8;
   }
 
   ::-webkit-scrollbar-thumb {
@@ -56,11 +56,11 @@
 
 @layer components {
   .btn-gradient {
-    @apply bg-gradient-neon text-surface-900 font-semibold py-3 px-6 rounded-xl cursor-pointer transition-all duration-300 hover:shadow-neon-cyan hover:scale-105 active:scale-95;
+    @apply bg-gradient-neon text-white font-semibold py-3 px-6 rounded-xl cursor-pointer transition-all duration-300 hover:shadow-neon-cyan hover:scale-105 active:scale-95;
   }
 
   .btn-secondary {
-    @apply bg-transparent text-white border-2 border-white/20 font-semibold py-3 px-6 rounded-xl cursor-pointer transition-all duration-300 hover:border-neon-cyan/50 hover:shadow-neon-cyan hover:scale-105 active:scale-95;
+    @apply bg-transparent text-ink border-2 border-ink/20 font-semibold py-3 px-6 rounded-xl cursor-pointer transition-all duration-300 hover:border-neon-cyan/50 hover:shadow-neon-cyan hover:scale-105 active:scale-95;
   }
 
   .section-padding {
@@ -71,13 +71,13 @@
     @apply max-w-7xl mx-auto;
   }
 
-  /* Dark glassmorphism */
+  /* Glassmorphism */
   .glass-dark {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl;
+    @apply bg-ink/5 backdrop-blur-xl border border-ink/10 rounded-2xl;
   }
 
   .glass {
-    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+    @apply bg-ink/5 backdrop-blur-md border border-ink/10 rounded-2xl;
   }
 
   /* Neon border */
@@ -133,7 +133,7 @@
   }
 
   .body-lg {
-    @apply text-lg sm:text-xl text-white/60 leading-relaxed;
+    @apply text-lg sm:text-xl text-ink/60 leading-relaxed;
   }
 
   .animated-bg {

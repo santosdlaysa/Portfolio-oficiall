@@ -37,7 +37,7 @@ function AnimatedCounter({ target, suffix = '' }: { target: number; suffix?: str
   }, [target, hasAnimated]);
 
   return (
-    <p ref={ref} className="text-3xl font-bold text-white font-space">
+    <p ref={ref} className="text-3xl font-bold text-ink font-space">
       {count}{suffix}
     </p>
   );
@@ -125,7 +125,7 @@ export function HeroSection() {
 
               {/* Greeting */}
               <motion.p
-                className="text-white/50 text-lg mb-2 mt-6 flex items-center gap-2 justify-center lg:justify-start"
+                className="text-ink/50 text-lg mb-2 mt-6 flex items-center gap-2 justify-center lg:justify-start"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.4 }}
@@ -136,7 +136,7 @@ export function HeroSection() {
               {/* Name */}
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4 font-space">
                 <motion.span
-                  className="text-white inline-block"
+                  className="text-ink inline-block"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5 }}
@@ -160,7 +160,7 @@ export function HeroSection() {
               >
                 <div className="flex items-center gap-2 glass-dark px-4 py-2">
                   <Code2 size={18} className="text-neon-cyan" />
-                  <span className="text-white font-semibold">{PERSONAL_INFO.role}</span>
+                  <span className="text-ink font-semibold">{PERSONAL_INFO.role}</span>
                   <motion.span
                     className="text-neon-cyan font-mono"
                     animate={{ opacity: [1, 0] }}
@@ -171,13 +171,13 @@ export function HeroSection() {
                 </div>
                 <div className="flex items-center gap-2 glass-dark px-4 py-2">
                   <MapPin size={16} className="text-neon-pink" />
-                  <span className="text-white/60 text-sm">Brasil</span>
+                  <span className="text-ink/60 text-sm">Brasil</span>
                 </div>
               </motion.div>
 
               {/* Bio */}
               <motion.p
-                className="text-lg sm:text-xl text-white/50 leading-relaxed mb-8 max-w-2xl"
+                className="text-lg sm:text-xl text-ink/50 leading-relaxed mb-8 max-w-2xl"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.3 }}
@@ -197,7 +197,7 @@ export function HeroSection() {
                   href={PERSONAL_INFO.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 text-white px-7 py-3.5 rounded-xl hover:shadow-neon-cyan transition-all duration-300 font-semibold"
+                  className="group inline-flex items-center gap-2 text-ink px-7 py-3.5 rounded-xl hover:shadow-neon-cyan transition-all duration-300 font-semibold"
                   style={{ background: 'linear-gradient(135deg, #a855f7, #b44aff)' }}
                 >
                   <Download size={20} className="group-hover:animate-bounce" />
@@ -207,7 +207,7 @@ export function HeroSection() {
                 <MagneticButton
                   as="a"
                   href="#contatos"
-                  className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-white border border-white/20 hover:border-neon-cyan/50 hover:shadow-neon-cyan backdrop-blur-sm transition-all duration-300"
+                  className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-ink border border-ink/20 hover:border-neon-cyan/50 hover:shadow-neon-cyan backdrop-blur-sm transition-all duration-300"
                 >
                   <Briefcase size={18} />
                   Entre em Contato
@@ -223,17 +223,17 @@ export function HeroSection() {
               >
                 <div className="text-center">
                   <AnimatedCounter target={9} suffix="+" />
-                  <p className="text-white/40 text-sm">Projetos</p>
+                  <p className="text-ink/40 text-sm">Projetos</p>
                 </div>
-                <div className="w-px h-12 bg-white/10" />
+                <div className="w-px h-12 bg-ink/10" />
                 <div className="text-center">
                   <AnimatedCounter target={2} suffix="+" />
-                  <p className="text-white/40 text-sm">Anos Exp.</p>
+                  <p className="text-ink/40 text-sm">Anos Exp.</p>
                 </div>
-                <div className="w-px h-12 bg-white/10" />
+                <div className="w-px h-12 bg-ink/10" />
                 <div className="text-center">
                   <AnimatedCounter target={100} suffix="%" />
-                  <p className="text-white/40 text-sm">Dedicação</p>
+                  <p className="text-ink/40 text-sm">Dedicação</p>
                 </div>
               </motion.div>
             </div>
@@ -321,7 +321,7 @@ export function HeroSection() {
                   transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
                 >
                   <span className="text-neon-cyan text-sm">✨</span>
-                  <span className="text-sm font-bold text-white">Criativa</span>
+                  <span className="text-sm font-bold text-ink">Criativa</span>
                 </motion.div>
 
                 <motion.div
@@ -330,17 +330,17 @@ export function HeroSection() {
                   animate={prefersReducedMotion ? {} : { y: [5, -5, 5] }}
                   transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
                 >
-                  <Code2 size={16} className="text-surface-900" />
-                  <span className="text-sm font-bold text-surface-900">Dev</span>
+                  <Code2 size={16} className="text-white" />
+                  <span className="text-sm font-bold text-white">Dev</span>
                 </motion.div>
 
                 {/* Status indicator */}
-                <div className="absolute bottom-6 right-6 flex items-center gap-2 bg-surface-900/90 backdrop-blur-sm rounded-full px-3 py-2 shadow-lg border border-white/10">
+                <div className="absolute bottom-6 right-6 flex items-center gap-2 bg-surface-900/90 backdrop-blur-sm rounded-full px-3 py-2 shadow-lg border border-ink/10">
                   <span className="relative flex h-2.5 w-2.5">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
                   </span>
-                  <span className="text-xs font-semibold text-white/80">Disponível</span>
+                  <span className="text-xs font-semibold text-ink/80">Disponível</span>
                 </div>
               </motion.div>
             </motion.div>
@@ -348,7 +348,7 @@ export function HeroSection() {
 
           {/* Scroll indicator */}
           <motion.div
-            className="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-white/40"
+            className="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-ink/40"
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 2, repeat: Infinity }}
           >
