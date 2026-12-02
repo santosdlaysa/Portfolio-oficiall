@@ -5,7 +5,7 @@ export const PERSONAL_INFO: PersonalInfo = {
   role: 'Desenvolvedora Fullstack',
   bio: 'Desenvolvedora apaixonada por criar experiências digitais incríveis. Fiz a transição do Direito para a tecnologia e hoje me dedico ao desenvolvimento de interfaces modernas e intuitivas. Sempre em busca de novos desafios e oportunidades para crescer na área tech! 👩‍💻',
   profileImage: '/profile.jpeg',
-  resumeUrl: '/Currículo - DEV.pdf',
+  resumeUrl: '/Laysa_Diniz_Curriculo.pdf',
   socialLinks: [
     {
       name: 'LinkedIn',
@@ -60,8 +60,63 @@ export const TECHNOLOGIES: Technology[] = [
     category: 'frontend'
   },
   {
+    name: 'React Native',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
+    category: 'frontend'
+  },
+  {
+    name: 'Next.js',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg',
+    category: 'frontend'
+  },
+  {
+    name: 'Tailwind CSS',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
+    category: 'frontend'
+  },
+  {
+    name: 'Vite',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg',
+    category: 'frontend'
+  },
+  {
+    name: 'Node.js',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
+    category: 'backend'
+  },
+  {
+    name: 'NestJS',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg',
+    category: 'backend'
+  },
+  {
+    name: 'Python',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg',
+    category: 'backend'
+  },
+  {
+    name: 'C# / .NET',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg',
+    category: 'backend'
+  },
+  {
     name: 'PostgreSQL',
     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg',
+    category: 'backend'
+  },
+  {
+    name: 'MySQL',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg',
+    category: 'backend'
+  },
+  {
+    name: 'Supabase',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg',
+    category: 'backend'
+  },
+  {
+    name: 'RabbitMQ',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rabbitmq/rabbitmq-original.svg',
     category: 'backend'
   },
   {
@@ -80,13 +135,33 @@ export const TECHNOLOGIES: Technology[] = [
     category: 'practices'
   },
   {
-    name: 'VSCode',
-    icon: '/vscode-icons_file-type-vscode.svg',
+    name: 'Git',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
     category: 'tools'
   },
   {
     name: 'GitHub',
     icon: '/akar-icons_github-fill.svg',
+    category: 'tools'
+  },
+  {
+    name: 'GitLab',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gitlab/gitlab-original.svg',
+    category: 'tools'
+  },
+  {
+    name: 'Docker',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg',
+    category: 'tools'
+  },
+  {
+    name: 'Vercel',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg',
+    category: 'tools'
+  },
+  {
+    name: 'VSCode',
+    icon: '/vscode-icons_file-type-vscode.svg',
     category: 'tools'
   }
 ];
@@ -95,7 +170,7 @@ export const PROJECTS: Project[] = [
   {
     id: '13',
     title: 'SalesFlow',
-    category: 'backend',
+    categories: ['frontend', 'backend'],
     image: '/salesflow.png',
     url: 'https://github.com/santosdlaysa/salesflow',
     technologies: ['C#', 'ASP.NET Core', 'PostgreSQL', 'React', 'TypeScript'],
@@ -104,7 +179,7 @@ export const PROJECTS: Project[] = [
   {
     id: '12',
     title: 'Vértice Motors',
-    category: 'frontend',
+    categories: ['frontend'],
     image: '/vertice-motors.svg',
     url: 'https://vertice-motors.laysadiniz.chatgpt.site/',
     description: 'Site de vendas de carros por vendedor, com apresentação de veículos para facilitar a escolha do próximo carro.'
@@ -112,7 +187,7 @@ export const PROJECTS: Project[] = [
   {
     id: '1',
     title: 'Daex.online',
-    category: 'frontend',
+    categories: ['frontend', 'backend'],
     image: '/daex.png',
     url: 'https://daex.online',
     technologies: ['React', 'TypeScript', 'Tailwind CSS'],
@@ -121,7 +196,7 @@ export const PROJECTS: Project[] = [
   {
     id: '2',
     title: 'Lumera Fest',
-    category: 'frontend',
+    categories: ['frontend', 'backend'],
     image: '/img_6.png',
     url: 'https://lumerafest.online/events/',
     technologies: ['React', 'TypeScript', 'Tailwind CSS'],
@@ -130,7 +205,7 @@ export const PROJECTS: Project[] = [
   {
     id: '3',
     title: 'Agronet',
-    category: 'frontend',
+    categories: ['frontend', 'backend'],
     image: '/agronet.png',
     url: 'https://agronet.vercel.app/login',
     technologies: ['React', 'TypeScript', 'Tailwind CSS'],
@@ -139,7 +214,7 @@ export const PROJECTS: Project[] = [
   {
     id: '4',
     title: 'AgendaMais',
-    category: 'frontend',
+    categories: ['frontend', 'backend'],
     image: '/orgenyxapp.png',
     url: 'https://agendamais-x19j.vercel.app/',
     technologies: ['React', 'TypeScript', 'Tailwind CSS'],
@@ -148,7 +223,7 @@ export const PROJECTS: Project[] = [
   {
     id: '5',
     title: 'AgendaMais',
-    category: 'frontend',
+    categories: ['frontend', 'backend'],
     image: '/web.png',
     url: 'https://web-agendamais-6fmq.vercel.app/',
     technologies: ['React', 'TypeScript', 'Tailwind CSS'],
@@ -157,7 +232,7 @@ export const PROJECTS: Project[] = [
   {
     id: '6',
     title: 'Suite Landing Page',
-    category: 'frontend',
+    categories: ['frontend'],
     image: '/preview.jpg',
     url: 'https://santosdlaysa.github.io/suite-landing-page-a/',
     technologies: ['HTML', 'CSS', 'JavaScript'],
@@ -166,7 +241,7 @@ export const PROJECTS: Project[] = [
   {
     id: '7',
     title: 'Newsletter Email',
-    category: 'frontend',
+    categories: ['frontend'],
     image: '/desktop-design.jpg',
     url: 'https://santosdlaysa.github.io/Newsletter-one/',
     technologies: ['HTML', 'CSS', 'JavaScript'],
@@ -175,7 +250,7 @@ export const PROJECTS: Project[] = [
   {
     id: '8',
     title: 'Site de Recrutamento',
-    category: 'frontend',
+    categories: ['frontend'],
     image: '/visualpage.png',
     url: 'https://santosdlaysa.github.io/website/',
     technologies: ['HTML', 'CSS', 'JavaScript'],
@@ -184,7 +259,7 @@ export const PROJECTS: Project[] = [
   {
     id: '9',
     title: 'Site de Estética',
-    category: 'frontend',
+    categories: ['frontend'],
     image: '/Imagem-login.png',
     url: 'https://santosdlaysa.github.io/tela-de-login/',
     technologies: ['HTML', 'CSS', 'JavaScript'],
@@ -193,7 +268,7 @@ export const PROJECTS: Project[] = [
   {
     id: '10',
     title: 'Relógio Digital',
-    category: 'frontend',
+    categories: ['frontend'],
     image: '/relogio.png',
     url: 'https://santosdlaysa.github.io/RelogioDigital/',
     technologies: ['HTML', 'CSS', 'JavaScript'],
@@ -202,7 +277,7 @@ export const PROJECTS: Project[] = [
   {
     id: '11',
     title: 'Todo List',
-    category: 'frontend',
+    categories: ['frontend'],
     image: '/todolist.png',
     url: 'https://santosdlaysa.github.io/Todo-list/',
     technologies: ['HTML', 'CSS', 'JavaScript'],

@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
-import { ExternalLink, ChevronLeft, ChevronRight, Monitor, Server } from 'lucide-react';
+import { ExternalLink, ChevronLeft, ChevronRight, Monitor, Server, Layers } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { PROJECTS } from '@/utils/constants';
 import { AnimatedSection } from '@/components/ui/AnimatedSection';
@@ -14,10 +14,14 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: 'backend', label: 'Backend' },
 ];
 
-const CATEGORY_LABEL: Record<ProjectCategory, string> = {
-  frontend: 'Frontend',
-  backend: 'Backend',
-};
+/** Etiqueta do card: projeto com frontend e API aparece como Full Stack. */
+function areaBadge(categories: ProjectCategory[]) {
+  const front = categories.includes('frontend');
+  const back = categories.includes('backend');
+  if (front && back) return { label: 'Full Stack', Icon: Layers };
+  if (back) return { label: 'Backend', Icon: Server };
+  return { label: 'Frontend', Icon: Monitor };
+}
 
 export function ProjectsSection() {
   const prefersReducedMotion = useReducedMotion();
@@ -26,9 +30,9 @@ export function ProjectsSection() {
   const [canScrollRight, setCanScrollRight] = useState(true);
   const [filter, setFilter] = useState<Filter>('all');
 
-  const visibleProjects = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+  const visibleProjects = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.categories.includes(filter));
   const countFor = (value: Filter) =>
-    value === 'all' ? PROJECTS.length : PROJECTS.filter((p) => p.category === value).length;
+    value === 'all' ? PROJECTS.length : PROJECTS.filter((p) => p.categories.includes(value)).length;
 
   const updateArrows = useCallback(() => {
     const el = carouselRef.current;
@@ -151,7 +155,10 @@ export function ProjectsSection() {
             <ChevronRight size={22} />
           </button>
 
+          {/* key={filter}: recria o carrossel ao trocar de aba para a animação de entrada
+              rodar de novo. Sem isso, os cards montados depois da 1ª animação ficavam invisíveis. */}
           <motion.div
+            key={filter}
             ref={carouselRef}
             onScroll={updateArrows}
             className="flex gap-8 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth pb-4"
@@ -187,10 +194,15 @@ export function ProjectsSection() {
                   }}
                 />
                 {/* Área do projeto */}
-                <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold text-ink bg-surface-900/80 backdrop-blur-sm border border-ink/10">
-                  {project.category === 'backend' ? <Server size={12} /> : <Monitor size={12} />}
-                  {CATEGORY_LABEL[project.category]}
-                </div>
+                {(() => {
+                  const { label, Icon } = areaBadge(project.categories);
+                  return (
+                    <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold text-ink bg-surface-900/80 backdrop-blur-sm border border-ink/10">
+                      <Icon size={12} />
+                      {label}
+                    </div>
+                  );
+                })()}
                 {/* Overlay on hover */}
                 <div className="absolute inset-0 bg-surface-900/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <div className="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold"
