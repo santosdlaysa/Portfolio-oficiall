@@ -93,6 +93,21 @@ export const TECHNOLOGIES: Technology[] = [
 
 export const PROJECTS: Project[] = [
   {
+    id: '13',
+    title: 'SalesFlow',
+    image: '/salesflow.png',
+    url: 'https://github.com/santosdlaysa/salesflow',
+    technologies: ['C#', 'ASP.NET Core', 'PostgreSQL', 'React', 'TypeScript'],
+    description: 'Sistema de vendas e estoque com API REST em C# (JWT, perfis de acesso, auditoria, relatórios financeiros e testes xUnit) e painel em React.'
+  },
+  {
+    id: '12',
+    title: 'Vértice Motors',
+    image: '/vertice-motors.svg',
+    url: 'https://vertice-motors.laysadiniz.chatgpt.site/',
+    description: 'Site de vendas de carros por vendedor, com apresentação de veículos para facilitar a escolha do próximo carro.'
+  },
+  {
     id: '1',
     title: 'Daex.online',
     image: '/daex.png',
